@@ -1,6 +1,7 @@
+package net.minecraft.client;
+
 import com.bubble.client.BubbleClient;
 import com.bubble.client.gui.ClickGUI;
-package net.minecraft.client;
 
 import com.google.common.collect.Iterables;
 import com.google.common.collect.Lists;
@@ -488,6 +489,8 @@ public class Minecraft implements IThreadListener, IPlayerUsage
         this.checkGLError("Post startup");
         this.ingameGUI = new GuiIngame(this);
 
+        BubbleClient.init();
+        
         if (this.serverName != null)
         {
             this.displayGuiScreen(new GuiConnecting(new GuiMainMenu(), this, this.serverName, this.serverPort));
@@ -2908,12 +2911,21 @@ public class Minecraft implements IThreadListener, IPlayerUsage
         return this.stream;
     }
 
-    public void dispatchKeypresses()
-    {
-        int i = Keyboard.getEventKey() == 0 ? Keyboard.getEventCharacter() : Keyboard.getEventKey();
+public void dispatchKeypresses()
+{
+    int i = Keyboard.getEventKey() == 0 ? Keyboard.getEventCharacter() : Keyboard.getEventKey();
 
-        if (i != 0 && !Keyboard.isRepeatEvent())
-        {
+    if (Keyboard.getEventKeyState()
+            && !Keyboard.isRepeatEvent()
+            && Keyboard.getEventKey() == Keyboard.KEY_RSHIFT
+            && this.currentScreen == null)
+    {
+        this.displayGuiScreen(new ClickGUI());
+        return;
+    }
+
+    if (i != 0 && !Keyboard.isRepeatEvent())
+    {
             if (!(this.currentScreen instanceof GuiControls) || ((GuiControls)this.currentScreen).time <= getSystemTime() - 20L)
             {
                 if (Keyboard.getEventKeyState())
