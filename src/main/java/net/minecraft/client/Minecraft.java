@@ -1,3 +1,5 @@
+import com.bubble.client.BubbleClient;
+import com.bubble.client.gui.ClickGUI;
 package net.minecraft.client;
 
 import com.google.common.collect.Iterables;
